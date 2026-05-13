@@ -1,3 +1,5 @@
+import "./list.css";
+
 export default function List({ items, onDelete, onMove, onDoubleClick }) {
   if (!items || items.length === 0) {
     return <p>No hay elementos</p>;

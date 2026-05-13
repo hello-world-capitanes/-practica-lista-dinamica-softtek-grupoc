@@ -1,5 +1,6 @@
 import { useState } from "react";
 import ItemForm from "./components/ItemForm";
+import List from "./components/List";
 
 export default function App() {
   const [items, setItems] = useState([]);
@@ -7,6 +8,23 @@ export default function App() {
   const addItem = (item) => {
     setItems([...items, item]);
   };
+
+  const onDelete = (id) => {
+      setItems(items.filter(item => item.id !== id));
+    };
+
+    const onMove = (index, direction) => {
+      const newItems = [...items];
+      if (direction === "up" && index > 0) {
+        [newItems[index], newItems[index - 1]] = [newItems[index - 1], newItems[index]];
+      } else if (direction === "down" && index < items.length - 1) {
+        [newItems[index], newItems[index + 1]] = [newItems[index + 1], newItems[index]];
+      }
+      setItems(newItems);
+    };
+  const onDoubleClick = (item) => {
+      setItems(items.map(i => i.id === item.id ? { ...i, completed: !i.completed } : i));
+    };
 
   return (
     <div style={{ padding: "20px" }}>
